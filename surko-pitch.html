@@ -4,52 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SURKO — Pitch Final · Innovathon Mollendo 2026</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232d6a4f'/><circle cx='16' cy='16' r='7' fill='%23f8f4ea'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235C26C7'/><circle cx='16' cy='16' r='7' fill='%23B6D02C'/></svg>">
 
-    <!-- Google Fonts: Bricolage Grotesque (Display), Onest (UI/Body), JetBrains Mono (Telemetry/Currency) -->
+    <!-- Fonts: Bricolage Grotesque (Display), Onest (UI/Labels), JetBrains Mono (KPI Numbers/Timers/URLs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Onest:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
     <style>
         /* ===========================================
-           THEME VARIABLES — VALLE PERGAMINO & BASALTO (LIGHT MODE)
-           Modify these tokens to customize palette, fonts, and motion.
+           THEME VARIABLES — INNOVATHON MOLLENDO 2026 × SURKO
+           Official hackathon pitch palette with high-impact visual hierarchy.
            =========================================== */
         :root {
-            --stage-bg: #151913;
-            --slide-bg: #f8f4ea;
-            --parchment-50: #f8f4ea;
-            --parchment-100: #efe8d8;
-            --parchment-200: #dfd4bd;
-            --basalt-950: #151913;
-            --basalt-900: #1d231a;
-            --basalt-800: #283024;
-            --ink-primary: #181f15;
-            --ink-secondary: #3a4536;
-            --ink-muted: #5a6654;
+            /* Stage & Surfaces */
+            --stage-bg: #040D1F;
+            --slide-bg: #FFFFFF;
+            --navy-950: #040D1F;
+            --navy-900: #0B1A38;
+            --surface-ice: #F4F7FC;
+            --surface-ice-border: #D9E3F1;
+            --surface-violet-tint: #F4EFFD;
+            --surface-warm: #FEF4EE;
 
-            /* Agricultural & Semantic Accents */
-            --emerald: #2d6a4f;
-            --emerald-bright: #3fa374;
-            --emerald-soft: rgba(45, 106, 79, 0.11);
-            --ochre: #b45309;
-            --ochre-bright: #d97706;
-            --ochre-soft: rgba(217, 119, 6, 0.12);
-            --teal: #0e7490;
-            --teal-bright: #0891b2;
-            --teal-soft: rgba(8, 145, 178, 0.11);
-            --terracotta: #c85a28;
-            --terracotta-soft: rgba(200, 90, 40, 0.11);
+            /* Official Innovathon Mollendo 2026 Palette */
+            --brand-violet: #5C26C7;
+            --brand-violet-deep: #43179C;
+            --brand-lime: #B6D02C;
+            --brand-lime-ink: #647A05;
+            --brand-teal: #27A1AF;
+            --brand-teal-ink: #12707B;
 
-            /* Typography */
+            /* Agricultural Semantic Accents */
+            --emerald: #1B7A4E;
+            --emerald-deep: #135A39;
+            --terracotta: #C2410C;
+
+            /* Typography Ink */
+            --ink-primary: #0F172A;
+            --ink-secondary: #334155;
+            --ink-muted: #545F71;
+            --ink-light: #E6EDF7;
+
+            /* Typography Families */
             --font-display: 'Bricolage Grotesque', sans-serif;
             --font-body: 'Onest', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
 
             /* Motion */
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-            --duration-normal: 0.65s;
+            --duration-normal: 0.55s;
         }
 
         /* ===========================================
@@ -63,7 +67,7 @@
 
         /* ===========================================
            FIXED 16:9 STAGE: MANDATORY BASE STYLES
-           Include this ENTIRE block in every presentation.
+           Include this ENTIRE file in every presentation.
            Slides are authored at 1920x1080 and scaled as a whole.
            =========================================== */
         html,
@@ -104,6 +108,10 @@
             opacity: 0;
             pointer-events: none;
             background: var(--slide-bg, #fff);
+            font-family: var(--font-body);
+            color: var(--ink-primary);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         .slide.active,
@@ -125,9 +133,14 @@
         .deck-controls {
             position: fixed;
             left: 50%;
-            bottom: 14px;
+            bottom: 22px;
             transform: translateX(-50%);
             z-index: 1000;
+        }
+
+        @page {
+            size: 1920px 1080px;
+            margin: 0;
         }
 
         @media print {
@@ -138,11 +151,13 @@
                 overflow: visible;
                 background: #fff;
             }
+
             .deck-viewport {
                 position: static;
                 overflow: visible;
                 background: #fff;
             }
+
             .deck-stage {
                 position: static;
                 width: auto;
@@ -150,6 +165,7 @@
                 transform: none !important;
                 background: none;
             }
+
             .slide {
                 position: relative;
                 display: block !important;
@@ -161,16 +177,19 @@
                 break-after: page;
                 page-break-after: always;
             }
+
             .slide:last-child {
                 break-after: auto;
                 page-break-after: auto;
             }
+
             .deck-controls,
             .edit-hotzone,
             .edit-toggle,
             .edit-banner {
                 display: none !important;
             }
+
             .reveal {
                 opacity: 1 !important;
                 transform: none !important;
@@ -187,1206 +206,1174 @@
         }
 
         /* ===========================================
-           SLIDE CHROME & FULL-CANVAS SHELL
+           OFFICIAL INNOVATHON TEMPLATE CHROME (SLIDES 1-6)
+           Exact frame asset, lime timer pill, and section footer.
            =========================================== */
-        .slide-surface {
-            background:
-                radial-gradient(ellipse at 8% 12%, rgba(45, 106, 79, 0.09) 0%, transparent 45%),
-                radial-gradient(ellipse at 92% 88%, rgba(217, 119, 6, 0.09) 0%, transparent 45%),
-                var(--parchment-50);
-            color: var(--ink-primary);
-            font-family: var(--font-body);
-        }
-
-        .furrow-grid {
+        .frame-bg {
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(24, 31, 21, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(24, 31, 21, 0.045) 1px, transparent 1px);
-            background-size: 96px 96px;
+            width: 1920px;
+            height: 1080px;
+            object-fit: fill;
+            z-index: 0;
             pointer-events: none;
+            user-select: none;
         }
 
-        .slide-shell {
+        .time-pill {
+            position: absolute;
+            top: 56px;
+            right: 292px;
+            z-index: 5;
+            background: var(--brand-lime);
+            color: var(--navy-950);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 20px;
+            font-variant-numeric: tabular-nums;
+            padding: 10px 26px;
+            border-radius: 999px;
+            letter-spacing: 0.01em;
+        }
+
+        .template-footer {
+            position: absolute;
+            left: 348px;
+            right: 136px;
+            bottom: 42px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            letter-spacing: 0.06em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Safe interior content area clearing all 4 borders & decorative waves */
+        .content-safe {
             position: relative;
             z-index: 2;
             width: 100%;
             height: 100%;
-            padding: 38px 56px 48px;
-            display: grid;
-            grid-template-rows: auto 1fr auto;
-            gap: 24px;
-        }
-
-        /* Top HUD Bar */
-        .hud-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-            border-radius: 999px;
-            padding: 10px 22px;
-        }
-
-        .brand-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: var(--emerald);
-            box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.18);
-        }
-
-        .brand-name {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 21px;
-            letter-spacing: -0.02em;
-            color: var(--ink-primary);
-        }
-
-        .brand-geo {
-            font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--ink-secondary);
-        }
-
-        .event-badges {
-            display: flex;
-            gap: 12px;
-            font-family: var(--font-mono);
-            font-size: 14px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .badge-chip {
-            padding: 10px 20px;
-            border-radius: 999px;
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-            color: var(--ink-secondary);
-            font-weight: 600;
-        }
-
-        .badge-chip.emerald {
-            background: var(--emerald-soft);
-            border-color: rgba(45, 106, 79, 0.3);
-            color: var(--emerald);
-        }
-
-        .badge-chip.ochre {
-            background: var(--ochre-soft);
-            border-color: rgba(217, 119, 6, 0.32);
-            color: var(--ochre);
-        }
-
-        .badge-chip.teal {
-            background: var(--teal-soft);
-            border-color: rgba(8, 145, 178, 0.3);
-            color: var(--teal);
-        }
-
-        .badge-chip.terracotta {
-            background: var(--terracotta-soft);
-            border-color: rgba(200, 90, 40, 0.32);
-            color: var(--terracotta);
-        }
-
-        .badge-chip.basalt {
-            background: var(--basalt-950);
-            border-color: var(--basalt-950);
-            color: var(--parchment-50);
-        }
-
-        /* Bottom HUD Footer — Leaves center 460px open for floating .deck-controls */
-        .hud-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--parchment-200);
-            padding-top: 16px;
-            font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--ink-muted);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .footer-left {
-            max-width: 620px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .footer-right {
-            max-width: 520px;
-            text-align: right;
-        }
-
-        /* Typography Primitives */
-        .eyebrow {
-            font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--emerald);
-        }
-
-        .eyebrow.ochre { color: var(--ochre); }
-        .eyebrow.teal { color: var(--teal); }
-        .eyebrow.terracotta { color: var(--terracotta); }
-
-        .slide-title {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 70px;
-            line-height: 1.01;
-            letter-spacing: -0.025em;
-            color: var(--ink-primary);
-        }
-
-        .slide-lead {
-            font-size: 26px;
-            line-height: 1.42;
-            color: var(--ink-secondary);
-        }
-
-        .device-frame {
-            background: var(--basalt-950);
-            border: 1px solid var(--basalt-800);
-            border-radius: 22px;
-            padding: 16px;
+            padding: 82px 142px 186px 136px;
             display: flex;
             flex-direction: column;
         }
 
-        .device-screen {
-            flex: 1;
-            min-height: 0;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: #151913;
+        /* Slide Header Row (keeps clear of top-right wave and timer pill) */
+        .slide-head {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            align-items: baseline;
+            gap: 28px;
+            max-width: 1300px;
+            margin-bottom: 28px;
+            flex-shrink: 0;
         }
 
-        .device-screen img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
+        .tpl-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 74px;
+            line-height: 1.02;
+            letter-spacing: -0.028em;
+            color: var(--brand-violet);
         }
 
-        .device-caption {
-            display: flex;
-            justify-content: space-between;
+        .head-chip {
+            display: inline-flex;
             align-items: center;
-            padding: 14px 6px 2px;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 999px;
+            background: var(--surface-ice);
+            border: 1.5px solid var(--surface-ice-border);
             font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--parchment-200);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--brand-teal-ink);
+            white-space: nowrap;
         }
 
-        .device-caption .live-tag {
-            color: #52b788;
+        .head-chip.lime {
+            background: rgba(182, 208, 44, 0.22);
+            border-color: rgba(100, 122, 5, 0.28);
+            color: var(--navy-950);
+        }
+
+        .mono-num {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
         }
 
         /* ===========================================
-           SLIDE 1: PORTADA (FULL CANVAS)
+           SLIDE 1: 1 / 6 - PORTADA (0:00)
            =========================================== */
-        .s1-grid {
+        .s1-layout {
+            flex: 1;
             display: grid;
-            grid-template-columns: 0.96fr 1.04fr;
-            gap: 44px;
-            height: 100%;
-            align-items: stretch;
+            grid-template-columns: 0.94fr 1.06fr;
+            gap: 52px;
+            align-items: center;
+            padding-top: 28px;
         }
 
         .s1-left {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 10px 0;
+            gap: 26px;
         }
 
-        .s1-headline {
+        .s1-brand-title {
             font-family: var(--font-display);
             font-weight: 800;
-            font-size: 96px;
-            line-height: 0.95;
-            letter-spacing: -0.028em;
-            color: var(--ink-primary);
+            font-size: 132px;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            color: var(--brand-violet);
         }
 
-        .s1-headline .accent {
-            color: var(--emerald);
+        .s1-tagline {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 1.18;
+            letter-spacing: -0.015em;
+            color: var(--brand-lime-ink);
         }
 
-        .s1-lead {
-            font-size: 29px;
-            line-height: 1.42;
+        .s1-meta-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 24px 28px;
+            background: var(--surface-ice);
+            border: 1.5px solid var(--surface-ice-border);
+            border-left: 6px solid var(--brand-violet);
+            border-radius: 18px;
+        }
+
+        .s1-meta-row {
+            font-size: 21px;
+            line-height: 1.38;
             color: var(--ink-secondary);
         }
 
-        .s1-kpi-strip {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 20px;
-            padding: 32px 34px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+        .s1-meta-row strong {
+            color: var(--ink-primary);
+            font-weight: 800;
+            margin-right: 8px;
         }
 
-        .s1-kpi {
-            border-left: 1px solid rgba(223, 212, 189, 0.16);
-            padding-left: 22px;
-        }
-
-        .s1-kpi:first-child {
-            border-left: none;
-            padding-left: 0;
-        }
-
-        .s1-kpi-num {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 44px;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.05;
-            margin-bottom: 8px;
-        }
-
-        .s1-kpi-desc {
-            font-size: 16px;
-            line-height: 1.38;
-            color: var(--parchment-200);
-        }
-
-        .s1-sector-bar {
+        .s1-badges {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
-            padding: 16px 22px;
-            border-radius: 14px;
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-            font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--ink-secondary);
+            gap: 12px;
+            align-items: center;
         }
 
-        .sector-dot {
+        .s1-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
         }
 
-        .dot {
+        .s1-badge.navy {
+            background: var(--navy-950);
+            color: #FFFFFF;
+        }
+
+        .s1-badge.teal {
+            background: rgba(39, 161, 175, 0.12);
+            color: var(--brand-teal-ink);
+            border: 1.5px solid rgba(39, 161, 175, 0.28);
+        }
+
+        .live-dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* ===========================================
-           SLIDE 2: EL PROBLEMA (FULL CANVAS)
-           =========================================== */
-        .s2-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 28px;
-            height: 100%;
-        }
-
-        .s2-header {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .s2-compare {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr 1.08fr;
-            gap: 26px;
-            align-items: stretch;
-        }
-
-        .price-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 38px 38px;
-            border-radius: 22px;
-        }
-
-        .price-card.chacra {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-        }
-
-        .price-card.mercado {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-        }
-
-        .price-tag {
-            font-family: var(--font-mono);
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .big-figure {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 64px;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-
-        .price-sub {
-            font-size: 22px;
-            line-height: 1.42;
-        }
-
-        .mini-callout {
-            padding: 18px 20px;
-            border-radius: 14px;
-            font-family: var(--font-mono);
-            font-size: 16px;
-            line-height: 1.4;
-        }
-
-        .blockers-card {
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 22px;
-            padding: 36px 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .blocker-row {
-            padding: 20px 0;
-            border-top: 1px solid var(--parchment-200);
-        }
-
-        .blocker-row:first-of-type {
-            border-top: none;
-            padding-top: 8px;
-        }
-
-        .blocker-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 26px;
-            color: var(--ink-primary);
-            margin-bottom: 6px;
-        }
-
-        .blocker-desc {
-            font-size: 20px;
-            line-height: 1.4;
-            color: var(--ink-secondary);
-        }
-
-        /* ===========================================
-           SLIDE 3: LA SOLUCIÓN (ADOPCIÓN DE SURCOS)
-           =========================================== */
-        .s3-grid {
-            display: grid;
-            grid-template-columns: 1.32fr 0.68fr;
-            gap: 44px;
-            height: 100%;
-            align-items: stretch;
-        }
-
-        .s3-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 22px;
-        }
-
-        .crop-cards {
-            flex: 1;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        .crop-card {
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 20px;
-            padding: 30px 26px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .crop-badge {
+            background: var(--brand-lime);
             display: inline-block;
-            align-self: flex-start;
-            font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 700;
-            padding: 7px 14px;
-            border-radius: 999px;
-            text-transform: uppercase;
+            box-shadow: 0 0 0 4px rgba(182, 208, 44, 0.28);
         }
 
-        .crop-name {
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 32px;
-            color: var(--ink-primary);
-        }
-
-        .crop-price {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 56px;
-            color: var(--ink-primary);
-            line-height: 1;
-        }
-
-        .crop-specs {
-            font-size: 20px;
-            line-height: 1.45;
-            color: var(--ink-secondary);
-            border-top: 1px solid var(--parchment-200);
-            padding-top: 16px;
-        }
-
-        .floor-banner {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 18px;
-            padding: 26px 32px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .floor-banner strong {
-            font-family: var(--font-display);
-            font-size: 26px;
-            color: #52b788;
-        }
-
-        .floor-banner span {
-            font-size: 20px;
-            color: var(--parchment-200);
-        }
-
-        .s3-phone-wrap {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-        }
-
-        .phone-bezel {
-            width: 400px;
-            height: 100%;
-            background: var(--basalt-950);
-            border-radius: 30px;
-            padding: 16px;
-            border: 1px solid var(--basalt-800);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .phone-bezel img {
-            width: 100%;
-            flex: 1;
-            min-height: 0;
-            object-fit: contain;
-            background: #151913;
-            border-radius: 20px;
-            display: block;
-        }
-
-        .phone-caption {
-            text-align: center;
-            font-family: var(--font-mono);
-            font-size: 14px;
-            color: var(--parchment-200);
-            padding-top: 12px;
-        }
-
-        /* ===========================================
-           SLIDE 4: CUSTODIA & FONDO DE RESPALDO 15%
-           =========================================== */
-        .s4-grid {
-            display: grid;
-            grid-template-columns: 0.96fr 1.04fr;
-            gap: 40px;
-            height: 100%;
-            align-items: stretch;
-        }
-
-        .s4-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .hitos-stack {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .hito-item {
-            flex: 1;
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 18px;
-            padding: 22px 28px;
-            display: grid;
-            grid-template-columns: 128px 1fr;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .hito-pct {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 46px;
-            color: var(--emerald);
-            line-height: 1;
-        }
-
-        .hito-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 26px;
-            color: var(--ink-primary);
-            margin-bottom: 4px;
-        }
-
-        .hito-desc {
-            font-size: 19px;
-            color: var(--ink-secondary);
-            line-height: 1.38;
-        }
-
-        .reserve-highlight {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 18px;
-            padding: 24px 28px;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .reserve-num {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 52px;
-            color: #52b788;
-            flex-shrink: 0;
-        }
-
-        .s4-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            height: 100%;
-        }
-
-        .s4-visuals {
-            flex: 1;
-            min-height: 0;
-            display: grid;
-            grid-template-columns: 1fr 270px;
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        .s4-phone-mini {
-            background: var(--basalt-950);
+        .s1-hero-frame {
+            background: var(--navy-950);
             border-radius: 24px;
-            padding: 12px;
+            padding: 16px;
+            box-shadow: 0 26px 54px rgba(4, 13, 31, 0.18);
             display: flex;
             flex-direction: column;
-        }
-
-        .s4-phone-mini img {
-            width: 100%;
-            flex: 1;
-            min-height: 0;
-            object-fit: contain;
-            background: #151913;
-            border-radius: 16px;
-            display: block;
-        }
-
-        .s4-proof-bar {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-            border-radius: 18px;
-            padding: 22px 28px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .proof-cell strong {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 24px;
-            color: var(--ink-primary);
-            margin-bottom: 4px;
-        }
-
-        .proof-cell span {
-            font-size: 16px;
-            color: var(--ink-secondary);
-        }
-
-        /* ===========================================
-           SLIDE 5: LOGÍSTICA & SELLO DE ORIGEN
-           =========================================== */
-        .s5-grid {
-            display: grid;
-            grid-template-columns: 1.24fr 0.76fr;
-            gap: 44px;
-            height: 100%;
-            align-items: stretch;
-        }
-
-        .s5-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-        }
-
-        .freight-compare {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
-
-        .freight-card {
-            border-radius: 20px;
-            padding: 34px 32px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
             gap: 14px;
         }
 
-        .freight-card.bad {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
+        .s1-hero-media {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            aspect-ratio: 16 / 10;
+            background: #151913;
         }
 
-        .freight-card.good {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-        }
-
-        .freight-num {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 66px;
-            line-height: 1;
-        }
-
-        .recojo-flow {
-            flex: 1;
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 20px;
-            padding: 32px 32px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            align-items: center;
-        }
-
-        .flow-step {
-            border-left: 1px solid var(--parchment-200);
-            padding-left: 22px;
+        .s1-hero-media img {
+            width: 100%;
             height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .s1-hero-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 8px 4px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            color: var(--ink-light);
+        }
+
+        .s1-hero-bar .lime-hl {
+            color: var(--brand-lime);
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           SLIDE 2: 2 / 6 - EL PROBLEMA (0:00 - 0:40)
+           Image-first hero + giant scannable numbers.
+           =========================================== */
+        .s2-stage {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .s2-photo-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--navy-950);
+            box-shadow: 0 22px 48px rgba(4, 13, 31, 0.14);
+        }
+
+        .s2-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+        }
+
+        .s2-photo-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(4, 13, 31, 0.12) 0%,
+                rgba(4, 13, 31, 0.0) 42%,
+                rgba(4, 13, 31, 0.86) 100%
+            );
+            pointer-events: none;
+        }
+
+        .s2-photo-tag {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(4, 13, 31, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #FFFFFF;
+            text-transform: uppercase;
+        }
+
+        .s2-photo-stats {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            bottom: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .s2-stat-glass {
+            background: rgba(4, 13, 31, 0.78);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 20px 24px;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .s2-stat-num {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 62px;
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            color: var(--brand-lime);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .s2-stat-num.coral {
+            color: #FF8A5B;
+        }
+
+        .s2-stat-label {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.15;
+            color: #FFFFFF;
+        }
+
+        .s2-stat-src {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: rgba(230, 237, 247, 0.76);
+            text-transform: uppercase;
+        }
+
+        .s2-gap-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .price-card {
+            flex: 1;
+            border-radius: 24px;
+            padding: 32px 36px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .flow-step:first-child {
-            border-left: none;
-            padding-left: 0;
+        .price-card.chacra {
+            background: var(--surface-warm);
+            border: 2px solid rgba(194, 65, 12, 0.26);
         }
 
-        .flow-num {
+        .price-card.ciudad {
+            background: var(--navy-950);
+            color: #FFFFFF;
+            box-shadow: 0 22px 44px rgba(4, 13, 31, 0.18);
+        }
+
+        .price-kicker {
             font-family: var(--font-mono);
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .price-card.chacra .price-kicker {
             color: var(--terracotta);
         }
 
-        .flow-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 26px;
-            color: var(--ink-primary);
+        .price-card.ciudad .price-kicker {
+            color: var(--brand-lime);
         }
 
-        .flow-copy {
-            font-size: 19px;
-            color: var(--ink-secondary);
-            line-height: 1.42;
-        }
-
-        /* ===========================================
-           SLIDE 6: ECONOMÍA & ESCALA
-           =========================================== */
-        .s6-grid {
-            display: grid;
-            grid-template-columns: 1.02fr 0.98fr;
-            gap: 40px;
-            height: 100%;
-            align-items: stretch;
-        }
-
-        .s6-left {
+        .price-figure {
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .split-bar-card {
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 20px;
-            padding: 28px 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .split-bar {
-            height: 32px;
-            border-radius: 999px;
-            overflow: hidden;
-            display: flex;
-        }
-
-        .seg-70 { width: 70%; background: var(--emerald); }
-        .seg-12 { width: 12%; background: var(--teal-bright); }
-        .seg-18 { width: 18%; background: var(--ochre-bright); }
-
-        .split-legend {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .split-item strong {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 36px;
-            color: var(--ink-primary);
-            margin-bottom: 4px;
-        }
-
-        .split-item span {
-            font-size: 17px;
-            color: var(--ink-secondary);
-            line-height: 1.35;
-            display: block;
-        }
-
-        .projections-grid {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            align-items: stretch;
-        }
-
-        .proj-card {
-            border-radius: 20px;
-            padding: 28px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .proj-card.pilot {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-        }
-
-        .proj-card.year1 {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-        }
-
-        .proj-tag {
-            font-family: var(--font-mono);
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .proj-gmv {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 46px;
-            line-height: 1.05;
-        }
-
-        .proj-detail {
-            font-size: 18px;
-            line-height: 1.45;
-        }
-
-        .s6-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-            height: 100%;
-        }
-
-        .s6-benchmark-bar {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
-            border-radius: 18px;
-            padding: 20px 26px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        /* ===========================================
-           SLIDE 7: GEMELO 3D + VOZ IA + WEBMCP
-           =========================================== */
-        .s7-grid {
-            display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
-            gap: 40px;
-            height: 100%;
-            align-items: stretch;
-        }
-
-        .s7-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 22px;
-        }
-
-        .tech-pillars {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .tech-row {
-            flex: 1;
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 18px;
-            padding: 22px 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .tech-row strong {
-            font-family: var(--font-display);
-            font-size: 26px;
-            color: var(--ink-primary);
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .tech-row p {
-            font-size: 19px;
-            color: var(--ink-secondary);
-            line-height: 1.4;
-        }
-
-        .tech-pill {
-            font-family: var(--font-mono);
-            font-size: 14px;
-            font-weight: 700;
-            padding: 10px 16px;
-            border-radius: 999px;
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            white-space: nowrap;
-        }
-
-        .s7-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-            height: 100%;
-        }
-
-        .webmcp-strip {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 16px;
-            padding: 18px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            font-family: var(--font-mono);
-            font-size: 14px;
-        }
-
-        .webmcp-tools {
-            display: flex;
+            align-items: baseline;
             gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .webmcp-tools span {
-            padding: 6px 12px;
-            border-radius: 8px;
-            background: rgba(248, 244, 234, 0.08);
-            border: 1px solid rgba(223, 212, 189, 0.16);
-            color: #22d3ee;
-        }
-
-        /* ===========================================
-           SLIDE 8: EQUIPO & ALIANZAS
-           =========================================== */
-        .s8-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 26px;
-            height: 100%;
-        }
-
-        .team-grid {
-            flex: 1;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 20px;
-            align-items: stretch;
-        }
-
-        .member-card {
-            background: #fdfbf6;
-            border: 1px solid var(--parchment-200);
-            border-radius: 20px;
-            padding: 30px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-        }
-
-        .member-initials {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            font-family: var(--font-display);
+            font-family: var(--font-mono);
             font-weight: 800;
-            font-size: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 78px;
+            line-height: 0.96;
+            letter-spacing: -0.04em;
+            font-variant-numeric: tabular-nums;
         }
 
-        .member-name {
+        .price-card.chacra .price-figure {
+            color: var(--terracotta);
+        }
+
+        .price-card.ciudad .price-figure {
+            color: var(--brand-lime);
+        }
+
+        .price-unit {
+            font-size: 32px;
+            font-weight: 700;
+            opacity: 0.84;
+            letter-spacing: -0.01em;
+        }
+
+        .price-sub {
             font-family: var(--font-display);
             font-weight: 700;
             font-size: 25px;
             line-height: 1.2;
-            color: var(--ink-primary);
         }
 
-        .member-role {
-            font-size: 18px;
-            line-height: 1.42;
+        .price-card.chacra .price-sub {
             color: var(--ink-secondary);
         }
 
-        .member-area {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--emerald);
-            padding-top: 14px;
-            border-top: 1px solid var(--parchment-200);
+        .price-card.ciudad .price-sub {
+            color: var(--ink-light);
         }
 
-        .allies-strip {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 20px;
-            padding: 32px 36px;
-            display: grid;
-            grid-template-columns: 300px repeat(3, 1fr);
-            gap: 28px;
+        .gap-bridge {
+            display: flex;
             align-items: center;
-        }
-
-        .ally-item strong {
-            display: block;
+            justify-content: center;
+            gap: 14px;
+            padding: 14px 24px;
+            border-radius: 999px;
+            background: var(--brand-violet);
+            color: #FFFFFF;
             font-family: var(--font-display);
-            font-size: 23px;
-            color: #52b788;
-            margin-bottom: 6px;
-        }
-
-        .ally-item span {
-            font-size: 18px;
-            line-height: 1.38;
-            color: var(--parchment-200);
+            font-weight: 800;
+            font-size: 26px;
+            letter-spacing: -0.01em;
+            align-self: center;
+            box-shadow: 0 10px 24px rgba(92, 38, 199, 0.28);
         }
 
         /* ===========================================
-           SLIDE 9: CIERRE & DEMO EN VIVO
+           SLIDE 3: 3 / 6 - NUESTRA SOLUCIÓN (0:40 - 1:15)
+           3 visual photo/3D cards for the 3 trust mechanisms.
            =========================================== */
-        .s9-shell-body {
+        .s3-cards {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .s3-card {
+            background: var(--surface-ice);
+            border: 1.5px solid var(--surface-ice-border);
+            border-radius: 24px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 28px;
+            box-shadow: 0 18px 40px rgba(4, 13, 31, 0.08);
+        }
+
+        .s3-media {
+            position: relative;
+            flex: 1.65;
+            min-height: 0;
+            background: var(--navy-950);
+            overflow: hidden;
+        }
+
+        .s3-media img {
+            width: 100%;
             height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        .s9-main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .s9-headline {
-            font-family: var(--font-display);
+        .s3-step-pill {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(4, 13, 31, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--brand-lime);
+            font-family: var(--font-mono);
+            font-size: 14px;
             font-weight: 800;
-            font-size: 92px;
-            line-height: 0.96;
-            letter-spacing: -0.025em;
-            color: var(--ink-primary);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
-        .s9-headline span {
+        .s3-info {
+            flex: 0.92;
+            padding: 26px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border-top: 4px solid var(--brand-violet);
+        }
+
+        .s3-card.teal-top .s3-info {
+            border-top-color: var(--emerald);
+        }
+
+        .s3-card.lime-top .s3-info {
+            border-top-color: var(--brand-teal);
+        }
+
+        .s3-big-num {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 56px;
+            line-height: 1.0;
+            letter-spacing: -0.035em;
+            color: var(--brand-violet);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .s3-card.teal-top .s3-big-num {
             color: var(--emerald);
         }
 
-        .s9-routes {
-            background: var(--basalt-950);
-            color: var(--parchment-50);
-            border-radius: 24px;
-            padding: 40px 42px;
+        .s3-card.lime-top .s3-big-num {
+            color: var(--brand-teal-ink);
+        }
+
+        .s3-label {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 27px;
+            line-height: 1.15;
+            color: var(--ink-primary);
+        }
+
+        .s3-sub {
+            font-size: 19px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--ink-muted);
+        }
+
+        /* ===========================================
+           SLIDE 4: 4 / 6 - EJEMPLO EN VIVO (1:15 - 1:50)
+           Minimalist stage hero: big center text + giant QR code.
+           =========================================== */
+        .s4-demo-stage {
+            flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 18px;
-            height: 100%;
-        }
-
-        .route-row {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
-            border-top: 1px solid rgba(223, 212, 189, 0.14);
+            justify-content: center;
+            text-align: center;
+            gap: 28px;
+            padding-top: 22px;
         }
 
-        .route-row:first-of-type {
-            border-top: none;
-            padding-top: 6px;
-        }
-
-        .route-path {
+        .s4-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 26px;
+            border-radius: 999px;
+            background: var(--navy-950);
+            color: #FFFFFF;
             font-family: var(--font-mono);
+            font-size: 17px;
             font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .s4-hero-text {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 116px;
+            line-height: 0.96;
+            letter-spacing: -0.038em;
+            color: var(--brand-violet);
+        }
+
+        .s4-qr-shell {
+            background: #FFFFFF;
+            padding: 24px;
+            border-radius: 30px;
+            border: 4px solid var(--navy-950);
+            box-shadow: 0 28px 64px rgba(4, 13, 31, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .s4-qr-img {
+            width: 344px;
+            height: 344px;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .s4-url-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 30px;
+            border-radius: 999px;
+            background: var(--surface-violet-tint);
+            border: 2px solid rgba(92, 38, 199, 0.24);
+            font-family: var(--font-mono);
             font-size: 26px;
-            color: #f59e0b;
+            font-weight: 800;
+            color: var(--navy-950);
+            letter-spacing: -0.01em;
         }
 
-        .route-desc {
-            font-size: 20px;
-            color: var(--parchment-200);
-            text-align: right;
+        /* ===========================================
+           SLIDE 5: 5 / 6 - MODELO DE NEGOCIO (1:50 - 2:25)
+           Proportional 70/12/18 bar + 2 big photo alliance cards.
+           =========================================== */
+        .s5-stage {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
         }
 
-        .s9-summary-strip {
+        .split-bar-card {
+            background: var(--surface-ice);
+            border: 1.5px solid var(--surface-ice-border);
+            border-radius: 24px;
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .split-bar-track {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 64fr 16fr 20fr;
+            gap: 12px;
+            height: 128px;
+        }
+
+        .split-seg {
+            border-radius: 16px;
+            padding: 18px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            color: #FFFFFF;
+        }
+
+        .split-seg.farmer {
+            background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+        }
+
+        .split-seg.logistics {
+            background: linear-gradient(135deg, var(--brand-teal-ink) 0%, var(--brand-teal) 100%);
+        }
+
+        .split-seg.surko {
+            background: linear-gradient(135deg, var(--brand-violet-deep) 0%, var(--brand-violet) 100%);
+        }
+
+        .split-pct {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 54px;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .split-seg.farmer .split-pct {
+            color: var(--brand-lime);
+        }
+
+        .split-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 22px;
+            line-height: 1.15;
+            color: #FFFFFF;
+            white-space: nowrap;
+        }
+
+        .s5-alliances {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .alliance-photo-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--navy-950);
+            box-shadow: 0 20px 44px rgba(4, 13, 31, 0.14);
+        }
+
+        .alliance-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .alliance-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(4, 13, 31, 0.25) 0%,
+                rgba(4, 13, 31, 0.08) 38%,
+                rgba(4, 13, 31, 0.88) 100%
+            );
+            pointer-events: none;
+        }
+
+        .alliance-top-pill {
+            position: absolute;
+            top: 20px;
+            left: 22px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(4, 13, 31, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(8px);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #FFFFFF;
+            text-transform: uppercase;
+        }
+
+        .alliance-bottom {
+            position: absolute;
+            left: 28px;
+            right: 28px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: #FFFFFF;
+        }
+
+        .alliance-big {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 62px;
+            line-height: 0.98;
+            letter-spacing: -0.03em;
+            color: var(--brand-lime);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .alliance-big.display {
+            font-family: var(--font-display);
+            font-size: 52px;
+            letter-spacing: -0.025em;
+        }
+
+        .alliance-caption {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 25px;
+            line-height: 1.18;
+            color: var(--ink-light);
+        }
+
+        /* ===========================================
+           SLIDE 6: 6 / 6 - FUTURO CON DRONES (2:25 - 3:00)
+           Keynote hero drone visual + 4 iconic vision tiles.
+           =========================================== */
+        .s6-stage {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1.24fr 0.76fr;
+            gap: 34px;
+            align-items: stretch;
+        }
+
+        .s6-hero-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--navy-950);
+            box-shadow: 0 24px 50px rgba(4, 13, 31, 0.16);
+        }
+
+        .s6-hero-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .s6-hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(4, 13, 31, 0.22) 0%,
+                rgba(4, 13, 31, 0.0) 35%,
+                rgba(4, 13, 31, 0.86) 100%
+            );
+            pointer-events: none;
+        }
+
+        .s6-hero-top {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(4, 13, 31, 0.8);
+            border: 1px solid rgba(182, 208, 44, 0.45);
+            backdrop-filter: blur(8px);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--brand-lime);
+            text-transform: uppercase;
+        }
+
+        .s6-hero-bottom {
+            position: absolute;
+            left: 26px;
+            right: 26px;
+            bottom: 24px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            color: #FFFFFF;
+        }
+
+        .s6-zero-cost {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .s6-zero-num {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 56px;
+            line-height: 0.96;
+            letter-spacing: -0.03em;
+            color: var(--brand-lime);
+        }
+
+        .s6-zero-label {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 24px;
+            color: #FFFFFF;
+        }
+
+        .s6-cadence-badge {
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 800;
+            color: #FFFFFF;
+            white-space: nowrap;
+        }
+
+        .s6-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
             gap: 20px;
         }
 
-        .s9-pillar {
-            background: var(--parchment-100);
-            border: 1px solid var(--parchment-200);
+        .s6-tile {
+            background: var(--surface-ice);
+            border: 1.5px solid var(--surface-ice-border);
+            border-radius: 22px;
+            padding: 28px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .s6-tile.accent-navy {
+            background: var(--navy-950);
+            border-color: var(--navy-950);
+            color: #FFFFFF;
+        }
+
+        .s6-icon-box {
+            width: 62px;
+            height: 62px;
             border-radius: 18px;
-            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--surface-violet-tint);
+            color: var(--brand-violet);
         }
 
-        .s9-pillar strong {
-            display: block;
+        .s6-tile.emerald .s6-icon-box {
+            background: rgba(27, 122, 78, 0.12);
+            color: var(--emerald);
+        }
+
+        .s6-tile.amber .s6-icon-box {
+            background: rgba(194, 65, 12, 0.12);
+            color: var(--terracotta);
+        }
+
+        .s6-tile.teal .s6-icon-box {
+            background: rgba(39, 161, 175, 0.14);
+            color: var(--brand-teal-ink);
+        }
+
+        .s6-tile.accent-navy .s6-icon-box {
+            background: rgba(182, 208, 44, 0.18);
+            color: var(--brand-lime);
+        }
+
+        .s6-tile-title {
             font-family: var(--font-display);
-            font-size: 25px;
+            font-weight: 800;
+            font-size: 30px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
             color: var(--ink-primary);
-            margin-bottom: 4px;
         }
 
-        .s9-pillar span {
-            font-size: 18px;
+        .s6-tile.accent-navy .s6-tile-title {
+            color: #FFFFFF;
+        }
+
+        .s6-tile-sub {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-top: 6px;
+        }
+
+        .s6-tile.accent-navy .s6-tile-sub {
+            color: var(--brand-lime);
+        }
+
+        /* ===========================================
+           SLIDE 7: GRACIAS (3:00) — OFFICIAL DARK NAVY CLOSING
+           =========================================== */
+        .slide-closing {
+            background:
+                radial-gradient(ellipse at 14% 18%, rgba(92, 38, 199, 0.24) 0%, transparent 45%),
+                radial-gradient(ellipse at 86% 82%, rgba(39, 161, 175, 0.20) 0%, transparent 48%),
+                var(--navy-950);
+            color: #FFFFFF;
+        }
+
+        .s7-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            padding: 84px 120px 88px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .s7-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .s7-time-pill {
+            background: var(--brand-lime);
+            color: var(--navy-950);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 22px;
+            padding: 12px 30px;
+            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .s7-logo {
+            height: 122px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .s7-center {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: -10px;
+        }
+
+        .s7-thanks-row {
+            display: flex;
+            align-items: baseline;
+            gap: 28px;
+        }
+
+        .s7-thanks {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 112px;
+            line-height: 0.96;
+            letter-spacing: -0.032em;
+            color: #FFFFFF;
+        }
+
+        .s7-surko-tag {
+            font-family: var(--font-mono);
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--brand-lime);
+            letter-spacing: 0.04em;
+        }
+
+        .s7-mantra {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 1.32;
+            color: var(--ink-light);
+            max-width: 1540px;
+        }
+
+        .s7-mantra strong {
+            color: var(--brand-lime);
+            font-weight: 800;
+        }
+
+        .s7-white-card {
+            background: #FFFFFF;
+            color: var(--ink-primary);
+            border-radius: 24px;
+            padding: 34px 44px;
+            display: grid;
+            grid-template-columns: 1.28fr 0.72fr;
+            gap: 36px;
+            align-items: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+        }
+
+        .s7-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .s7-info-row {
+            font-size: 23px;
+            line-height: 1.38;
+            color: var(--ink-muted);
+        }
+
+        .s7-info-row strong {
+            color: var(--ink-primary);
+            font-weight: 800;
+            margin-right: 8px;
+        }
+
+        .s7-info-row .url-hl {
+            color: var(--brand-violet);
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .s7-qr-box {
+            border-left: 2px solid var(--surface-ice-border);
+            padding-left: 36px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .s7-qr-frame {
+            width: 162px;
+            height: 162px;
+            padding: 10px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 2.5px solid var(--navy-950);
+            flex-shrink: 0;
+        }
+
+        .s7-qr-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .s7-qr-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .s7-qr-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--navy-950);
+        }
+
+        .s7-qr-pin {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 800;
+            background: var(--brand-lime);
+            color: var(--navy-950);
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .s7-qr-url {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
             color: var(--ink-secondary);
         }
 
         /* ===========================================
-           REVEAL ANIMATIONS
+           ENTRANCE ANIMATIONS (.visible triggers stagger)
            =========================================== */
         .reveal {
             opacity: 0;
-            transform: translateY(22px);
+            transform: translateY(20px);
             transition: opacity var(--duration-normal) var(--ease-out-expo),
                         transform var(--duration-normal) var(--ease-out-expo);
         }
@@ -1396,9 +1383,9 @@
             transform: translateY(0);
         }
 
-        .d-1 { transition-delay: 0.04s; }
+        .d-1 { transition-delay: 0.05s; }
         .d-2 { transition-delay: 0.12s; }
-        .d-3 { transition-delay: 0.2s; }
+        .d-3 { transition-delay: 0.20s; }
         .d-4 { transition-delay: 0.28s; }
         .d-5 { transition-delay: 0.36s; }
 
@@ -1409,20 +1396,20 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(21, 25, 19, 0.9);
-            border: 1px solid rgba(223, 212, 189, 0.22);
+            background: rgba(4, 13, 31, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(10px);
             font-family: var(--font-mono);
-            color: var(--parchment-50);
+            color: #FFFFFF;
             font-size: 12px;
         }
 
         .nav-btn {
             background: transparent;
-            border: 1px solid rgba(223, 212, 189, 0.24);
-            color: var(--parchment-50);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
             width: 26px;
             height: 26px;
             border-radius: 50%;
@@ -1435,7 +1422,7 @@
         }
 
         .nav-btn:hover {
-            background: rgba(248, 244, 234, 0.14);
+            background: rgba(182, 208, 44, 0.24);
         }
 
         .nav-dots {
@@ -1448,22 +1435,22 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: rgba(223, 212, 189, 0.3);
+            background: rgba(255, 255, 255, 0.30);
             cursor: pointer;
             border: none;
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .nav-dot.active {
-            background: #52b788;
-            transform: scale(1.25);
+            background: var(--brand-lime);
+            transform: scale(1.28);
         }
 
         .slide-counter {
-            min-width: 46px;
+            min-width: 48px;
             text-align: center;
             font-variant-numeric: tabular-nums;
-            color: var(--parchment-200);
+            color: var(--ink-light);
             white-space: nowrap;
         }
 
@@ -1486,9 +1473,9 @@
             left: 18px;
             padding: 8px 14px;
             border-radius: 999px;
-            border: 1px solid rgba(223, 212, 189, 0.28);
-            background: rgba(21, 25, 19, 0.92);
-            color: var(--parchment-50);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(4, 13, 31, 0.92);
+            color: #FFFFFF;
             font-family: var(--font-mono);
             font-size: 13px;
             cursor: pointer;
@@ -1505,8 +1492,8 @@
         }
 
         .edit-toggle.active {
-            background: var(--emerald);
-            border-color: var(--emerald-bright);
+            background: var(--brand-violet);
+            border-color: var(--brand-lime);
         }
 
         .edit-banner {
@@ -1515,9 +1502,9 @@
             left: 136px;
             padding: 8px 16px;
             border-radius: 999px;
-            background: rgba(21, 25, 19, 0.92);
-            border: 1px solid rgba(82, 183, 136, 0.45);
-            color: var(--parchment-50);
+            background: rgba(4, 13, 31, 0.92);
+            border: 1px solid rgba(182, 208, 44, 0.55);
+            color: #FFFFFF;
             font-family: var(--font-mono);
             font-size: 12px;
             display: none;
@@ -1531,8 +1518,8 @@
         }
 
         .edit-banner button {
-            background: var(--parchment-50);
-            color: var(--ink-primary);
+            background: var(--brand-lime);
+            color: var(--navy-950);
             border: none;
             border-radius: 999px;
             padding: 4px 10px;
@@ -1543,14 +1530,14 @@
         }
 
         body.editing-active [data-editable="true"] {
-            outline: 1.5px dashed rgba(45, 106, 79, 0.55);
+            outline: 1.5px dashed rgba(92, 38, 199, 0.6);
             outline-offset: 4px;
             border-radius: 6px;
         }
 
         body.editing-active [data-editable="true"]:focus {
-            outline: 2px solid var(--ochre-bright);
-            background: rgba(217, 119, 6, 0.06);
+            outline: 2px solid var(--brand-teal);
+            background: rgba(39, 161, 175, 0.08);
         }
     </style>
 </head>
@@ -1568,808 +1555,422 @@
         <main class="deck-stage" id="deckStage">
 
             <!-- ==========================================
-                 SLIDE 1: PORTADA
+                 SLIDE 1: 1 / 6 - PORTADA (0:00)
                  ========================================== -->
-            <section class="slide slide-surface active visible" aria-label="Portada">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">Cocachacra · Valle de Tambo · 200 Surcos</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip">Innovathon Mollendo 2026 · Eje 2 · Reto 4</span>
-                            <span class="badge-chip basalt">surko.mistercricro8.top</span>
-                        </div>
-                    </header>
+            <section class="slide active visible" aria-label="Portada">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">0:00</div>
 
-                    <div class="s1-grid">
+                <div class="content-safe">
+                    <div class="s1-layout">
                         <div class="s1-left">
-                            <div style="display: flex; flex-direction: column; gap: 20px;">
-                                <div class="eyebrow reveal d-2">Patrocinio agrícola precosecha · Gemelo 3D</div>
-                                <h1 class="s1-headline reveal d-3">
-                                    Capital de siembra <span class="accent">sin deuda</span> para el Valle de Tambo.
-                                </h1>
-                                <p class="s1-lead reveal d-4">
-                                    Restaurantes y familias de Mollendo y Arequipa adoptan <strong>Surcos</strong> antes de sembrar con custodia por <strong>Hitos</strong> y trazabilidad en vivo.
-                                </p>
+                            <h1 class="s1-brand-title reveal d-1">SURKO</h1>
+                            <p class="s1-tagline reveal d-2">
+                                Financiamiento agrícola precosecha · Valle de Tambo
+                            </p>
+
+                            <div class="s1-meta-card reveal d-3">
+                                <div class="s1-meta-row">
+                                    <strong>Reto:</strong>Conexión productores locales y consumidores · Eje 2
+                                </div>
+                                <div class="s1-meta-row">
+                                    <strong>Equipo:</strong>Equipo Surko (UNSA)
+                                </div>
+                                <div class="s1-meta-row">
+                                    <strong>Integrantes:</strong>Niurka Paz · Rodrigo Layme · Mariel Jara · Christian Mestas · Alvaro Quispe
+                                </div>
                             </div>
 
-                            <div style="display: flex; flex-direction: column; gap: 16px;" class="reveal d-5">
-                                <div class="s1-kpi-strip">
-                                    <div class="s1-kpi">
-                                        <div class="s1-kpi-num" style="color: #52b788;">70 %</div>
-                                        <div class="s1-kpi-desc">Directo al Productor (+70 a +90 % vs. acopiador)</div>
-                                    </div>
-                                    <div class="s1-kpi">
-                                        <div class="s1-kpi-num" style="color: #f59e0b;">40/30/30</div>
-                                        <div class="s1-kpi-desc">Custodia por Hitos + Vales de Insumos</div>
-                                    </div>
-                                    <div class="s1-kpi">
-                                        <div class="s1-kpi-num" style="color: #22d3ee;">15 %</div>
-                                        <div class="s1-kpi-desc">Fondo de Respaldo ante mermas</div>
-                                    </div>
-                                </div>
-
-                                <div class="s1-sector-bar">
-                                    <span class="sector-dot"><span class="dot" style="background: var(--emerald);"></span>Fondo 15 % (30)</span>
-                                    <span class="sector-dot"><span class="dot" style="background: var(--ochre-bright);"></span>Ajo Napurí B2B (80)</span>
-                                    <span class="sector-dot"><span class="dot" style="background: var(--teal-bright);"></span>Arroz IR43 Pozas (50)</span>
-                                    <span class="sector-dot"><span class="dot" style="background: var(--terracotta);"></span>Canasta Mixta (40)</span>
-                                </div>
+                            <div class="s1-badges reveal d-4">
+                                <span class="s1-badge navy"><span class="live-dot"></span>surko.mistercricro8.top</span>
+                                <span class="s1-badge teal">Mollendo · Valle de Tambo · Arequipa</span>
                             </div>
                         </div>
 
-                        <div class="device-frame reveal d-4">
-                            <div class="device-screen">
-                                <img src="docs/deliverables/evidencias/01-gemelo-3d-parcela.png" alt="Gemelo digital 3D de la parcela Surko en Cocachacra">
+                        <div class="s1-hero-frame reveal d-4">
+                            <div class="s1-hero-media">
+                                <img src="docs/deliverables/evidencias/01-gemelo-3d-parcela.png" alt="Gemelo digital 3D de la parcela piloto Surko en el Valle de Tambo">
                             </div>
-                            <div class="device-caption">
-                                <span class="live-tag">● Gemelo 3D en vivo · Cuadrante 1 de 4 (0.5 ha)</span>
-                                <span>-17.0884, -71.7731</span>
+                            <div class="s1-hero-bar">
+                                <span class="lime-hl">● Prototipo en vivo · Mapa 3D</span>
+                                <span>200 Surcos · Cocachacra</span>
                             </div>
                         </div>
                     </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Cocachacra · Mollendo · Arequipa Metropolitana</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 01 / 09</span>
-                    </footer>
                 </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>1 / 6 - PORTADA</span>
+                </footer>
             </section>
 
             <!-- ==========================================
-                 SLIDE 2: EL PROBLEMA
+                 SLIDE 2: 2 / 6 - EL PROBLEMA (0:00 - 0:40)
+                 Aligned to GUION-PITCH.md §1 (Numbers + Photo)
                  ========================================== -->
-            <section class="slide slide-surface" aria-label="El Problema">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">01 · Diagnóstico en el Valle de Tambo</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip ochre">Fuentes: DRA Arequipa · MIDAGRI · Agrobanco</span>
-                        </div>
-                    </header>
+            <section class="slide" aria-label="El Problema">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">0:00 - 0:40</div>
 
-                    <div class="s2-body">
-                        <div class="s2-header">
-                            <div class="eyebrow ochre reveal d-2">La trampa precosecha</div>
-                            <h2 class="slide-title reveal d-3">
-                                El Productor no falla al cultivar.<br>
-                                Falla por falta de liquidez antes de sembrar.
-                            </h2>
+                <div class="content-safe">
+                    <div class="slide-head reveal d-1">
+                        <h2 class="tpl-title">El Problema</h2>
+                        <span class="head-chip">Valle de Tambo · Arequipa</span>
+                    </div>
+
+                    <div class="s2-stage">
+                        <div class="s2-photo-card reveal d-2">
+                            <img src="docs/deliverables/pitch-assets/slide2-valle-ajo.jpg" alt="Agricultor del Valle de Tambo cosechando ajo fresco">
+                            <div class="s2-photo-scrim"></div>
+                            <span class="s2-photo-tag">Valle de Tambo · Ajo, arroz y papa</span>
+
+                            <div class="s2-photo-stats">
+                                <div class="s2-stat-glass">
+                                    <div class="s2-stat-num">~70 %</div>
+                                    <div class="s2-stat-label">del ajo del Perú</div>
+                                    <div class="s2-stat-src">DRA Arequipa · MIDAGRI</div>
+                                </div>
+                                <div class="s2-stat-glass">
+                                    <div class="s2-stat-num coral">&lt; 1 de 10</div>
+                                    <div class="s2-stat-label">accede a crédito bancario</div>
+                                    <div class="s2-stat-src">INEI</div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="s2-compare reveal d-4">
+                        <div class="s2-gap-col reveal d-3">
                             <div class="price-card chacra">
+                                <span class="price-kicker">En chacra · Acopiador</span>
+                                <div class="price-figure">
+                                    <span>S/ 3.50–4</span>
+                                    <span class="price-unit">/ kg</span>
+                                </div>
+                                <div class="price-sub">4 meses de trabajo · 100 % del riesgo</div>
+                            </div>
+
+                            <div class="gap-bridge">
+                                <span>Hasta 7× más en la ciudad</span>
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            </div>
+
+                            <div class="price-card ciudad">
+                                <span class="price-kicker">En Arequipa · Mercado</span>
+                                <div class="price-figure">
+                                    <span>S/ 14–30</span>
+                                    <span class="price-unit">/ kg</span>
+                                </div>
+                                <div class="price-sub">Precio altísimo · Sin origen</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>2 / 6 - PROBLEMA</span>
+                </footer>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 3: 3 / 6 - NUESTRA SOLUCIÓN (0:40 - 1:15)
+                 Aligned to GUION-PITCH.md §2 (3 Visual Trust Shields)
+                 ========================================== -->
+            <section class="slide" aria-label="Nuestra Solución">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">0:40 - 1:15</div>
+
+                <div class="content-safe">
+                    <div class="slide-head reveal d-1">
+                        <h2 class="tpl-title">Nuestra Solución</h2>
+                        <span class="head-chip lime">Surcos en 3D · Antes de sembrar · Sin bancos</span>
+                    </div>
+
+                    <div class="s3-cards">
+                        <!-- Seguro 1 -->
+                        <article class="s3-card reveal d-2">
+                            <div class="s3-media">
+                                <img src="docs/deliverables/pitch-assets/slide3-vale-insumos.jpg" alt="Agricultor usando vale con código QR en agroveterinaria local">
+                                <span class="s3-step-pill">Seguro 01</span>
+                            </div>
+                            <div class="s3-info">
+                                <div class="s3-big-num">40 / 30 / 30</div>
+                                <div class="s3-label">3 pagos + Vale QR</div>
+                                <div class="s3-sub">Semillas y abono en agrovet local</div>
+                            </div>
+                        </article>
+
+                        <!-- Seguro 2 -->
+                        <article class="s3-card teal-top reveal d-3">
+                            <div class="s3-media">
+                                <img src="docs/deliverables/pitch-assets/slide3-fondo-15-3d.png" alt="Mapa 3D del Fondo de Respaldo del 15 % junto a la acequia compensando mermas">
+                                <span class="s3-step-pill">Seguro 02</span>
+                            </div>
+                            <div class="s3-info">
+                                <div class="s3-big-num">15 %</div>
+                                <div class="s3-label">Surcos de reserva</div>
+                                <div class="s3-sub">Junto a la acequia · 0 kg perdidos</div>
+                            </div>
+                        </article>
+
+                        <!-- Seguro 3 -->
+                        <article class="s3-card lime-top reveal d-4">
+                            <div class="s3-media">
+                                <img src="docs/deliverables/pitch-assets/slide3-camion-restaurante.jpg" alt="Camión compartido entregando cosecha fresca a un restaurante aliado en Mollendo">
+                                <span class="s3-step-pill">Seguro 03</span>
+                            </div>
+                            <div class="s3-info">
+                                <div class="s3-big-num">1 camión</div>
+                                <div class="s3-label">Flete compartido</div>
+                                <div class="s3-sub">Recojo gratis en restaurantes aliados</div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>3 / 6 - SOLUCIÓN</span>
+                </footer>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 4: 4 / 6 - EJEMPLO EN VIVO (1:15 - 1:50)
+                 Aligned to GUION-PITCH.md §3 — Big Center Text + App QR
+                 ========================================== -->
+            <section class="slide" aria-label="Ejemplo en Vivo">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">1:15 - 1:50</div>
+
+                <div class="content-safe">
+                    <div class="s4-demo-stage">
+                        <span class="s4-live-pill reveal d-1">
+                            <span class="live-dot"></span>
+                            Demo en vivo · Escanea y sigue la parcela
+                        </span>
+
+                        <h2 class="s4-hero-text reveal d-2">Veámoslo en vivo</h2>
+
+                        <div class="s4-qr-shell reveal d-3">
+                            <img class="s4-qr-img" src="docs/deliverables/pitch-assets/surko-qr.svg" alt="Código QR hacia la aplicación en vivo de Surko">
+                        </div>
+
+                        <div class="s4-url-pill reveal d-4">surko.mistercricro8.top</div>
+                    </div>
+                </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>4 / 6 - EJEMPLO EN VIVO</span>
+                </footer>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 5: 5 / 6 - MODELO DE NEGOCIO (1:50 - 2:25)
+                 Aligned to GUION-PITCH.md §4 (70/12/18 + PROCOMPITE + Empresas)
+                 ========================================== -->
+            <section class="slide" aria-label="Modelo de Negocio">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">1:50 - 2:25</div>
+
+                <div class="content-safe">
+                    <div class="slide-head reveal d-1">
+                        <h2 class="tpl-title">Modelo de Negocio</h2>
+                        <span class="head-chip lime">0.5 ha ya cubre costos operativos</span>
+                    </div>
+
+                    <div class="s5-stage">
+                        <!-- Proportional 70 / 12 / 18 Split Bar -->
+                        <div class="split-bar-card reveal d-2">
+                            <div class="split-bar-track">
+                                <div class="split-seg farmer">
+                                    <div class="split-pct">70 %</div>
+                                    <div class="split-name">Directo al agricultor</div>
+                                </div>
+                                <div class="split-seg logistics">
+                                    <div class="split-pct">12 %</div>
+                                    <div class="split-name">Camión y empaques</div>
+                                </div>
+                                <div class="split-seg surko">
+                                    <div class="split-pct">18 %</div>
+                                    <div class="split-name">Comisión Surko</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2 Photo Alliance Cards -->
+                        <div class="s5-alliances reveal d-3">
+                            <article class="alliance-photo-card">
+                                <img src="docs/deliverables/pitch-assets/slide5-procompite.jpg" alt="Vista aérea del Valle de Tambo y la costa de Mollendo">
+                                <div class="alliance-scrim"></div>
+                                <span class="alliance-top-pill">Ley PROCOMPITE · Municipalidades</span>
+                                <div class="alliance-bottom">
+                                    <div class="alliance-big">Hasta 15 %</div>
+                                    <div class="alliance-caption">del presupuesto municipal de inversión</div>
+                                </div>
+                            </article>
+
+                            <article class="alliance-photo-card">
+                                <img src="docs/deliverables/pitch-assets/slide5-empresas-comunidad.jpg" alt="Cosecha del Valle de Tambo entregada a comedores y familias locales">
+                                <div class="alliance-scrim"></div>
+                                <span class="alliance-top-pill">Empresas privadas de la zona</span>
+                                <div class="alliance-bottom">
+                                    <div class="alliance-big display">Surcos patrocinados</div>
+                                    <div class="alliance-caption">Comedores y familias · Impacto en vivo</div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>5 / 6 - MODELO DE NEGOCIO</span>
+                </footer>
+            </section>
+
+            <!-- ==========================================
+                 SLIDE 6: 6 / 6 - FUTURO CON DRONES (2:25 - 3:00)
+                 Aligned to GUION-PITCH.md §5 (Drone + Computer Vision)
+                 ========================================== -->
+            <section class="slide" aria-label="Futuro con Drones">
+                <img class="frame-bg" src="docs/deliverables/pitch-assets/innovathon-frame.png" alt="" aria-hidden="true">
+                <div class="time-pill">2:25 - 3:00</div>
+
+                <div class="content-safe">
+                    <div class="slide-head reveal d-1">
+                        <h2 class="tpl-title">Futuro con Drones</h2>
+                        <span class="head-chip">Visión por computadora</span>
+                    </div>
+
+                    <div class="s6-stage">
+                        <div class="s6-hero-card reveal d-2">
+                            <img src="docs/deliverables/pitch-assets/slide6-drone-vision.jpg" alt="Dron agrícola escaneando surcos de ajo con visión por computadora">
+                            <div class="s6-hero-scrim"></div>
+                            <span class="s6-hero-top">Vuelo automatizado · Valle de Tambo</span>
+
+                            <div class="s6-hero-bottom">
+                                <div class="s6-zero-cost">
+                                    <div class="s6-zero-num">S/ 0</div>
+                                    <div class="s6-zero-label">en compra · Drones locales de Mollendo</div>
+                                </div>
+                                <div class="s6-cadence-badge">15 min · c/ 2 semanas</div>
+                            </div>
+                        </div>
+
+                        <div class="s6-tiles reveal d-3">
+                            <!-- Capability 1 -->
+                            <div class="s6-tile emerald">
+                                <div class="s6-icon-box" aria-hidden="true">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                                    </svg>
+                                </div>
                                 <div>
-                                    <div class="price-tag" style="color: var(--terracotta);">En chacra · Venta «en verde»</div>
-                                    <div class="big-figure" style="color: var(--terracotta); margin-top: 22px;">S/ 3.50–4.50</div>
-                                    <div class="price-sub" style="color: var(--ink-secondary); margin-top: 12px;">por kilo de ajo Napurí</div>
-                                </div>
-                                <p class="price-sub" style="color: var(--ink-secondary);">
-                                    Sin capital al inicio de la Campaña, el Productor acepta adelantos del acopiador y entrega toda su cosecha por debajo del valor real.
-                                </p>
-                                <div class="mini-callout" style="background: rgba(200, 90, 40, 0.12); color: var(--terracotta);">
-                                    Papa Única en chacra: <strong>S/ 0.80–1.20 / kg</strong>
+                                    <div class="s6-tile-title">Salud verde</div>
+                                    <div class="s6-tile-sub">Por cada surco</div>
                                 </div>
                             </div>
 
-                            <div class="price-card mercado">
+                            <!-- Capability 2 -->
+                            <div class="s6-tile amber">
+                                <div class="s6-icon-box" aria-hidden="true">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                    </svg>
+                                </div>
                                 <div>
-                                    <div class="price-tag" style="color: #f59e0b;">Mercado urbano · Avelino Cáceres</div>
-                                    <div class="big-figure" style="color: #f59e0b; margin-top: 22px;">S/ 10–16+</div>
-                                    <div class="price-sub" style="color: var(--parchment-200); margin-top: 12px;">por kilo en Arequipa (picos de S/ 30+/kg)</div>
-                                </div>
-                                <p class="price-sub" style="color: var(--parchment-200);">
-                                    Restaurantes y familias absorben la volatilidad de precios sin saber qué Productor cultivó ni cuánto recibió en el valle.
-                                </p>
-                                <div class="mini-callout" style="background: rgba(245, 158, 11, 0.14); color: #f59e0b;">
-                                    Hasta <strong>3× más</strong> que en chacra sin trazabilidad
+                                    <div class="s6-tile-title">Alerta temprana</div>
+                                    <div class="s6-tile-sub">Agua o plaga</div>
                                 </div>
                             </div>
 
-                            <div class="blockers-card">
-                                <div class="price-tag" style="color: var(--emerald);">Por qué no bastaba un catálogo postcosecha</div>
-                                <div class="blocker-row">
-                                    <div class="blocker-title">1. Cero liquidez antes de sembrar</div>
-                                    <div class="blocker-desc">Minifundios de 1–5 ha sin garantías bancarias al arranque de cada ciclo de 100–150 días.</div>
+                            <!-- Capability 3 -->
+                            <div class="s6-tile teal">
+                                <div class="s6-icon-box" aria-hidden="true">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                    </svg>
                                 </div>
-                                <div class="blocker-row">
-                                    <div class="blocker-title">2. Riesgo de desvío y mermas</div>
-                                    <div class="blocker-desc">El Padrino urbano no adelanta dinero si teme mal uso del efectivo, plagas o fallas de entrega.</div>
-                                </div>
-                                <div class="blocker-row">
-                                    <div class="blocker-title">3. Flete suelto prohibitivo</div>
-                                    <div class="blocker-desc">Enviar sacos puerta a puerta (S/ 8) entre Islay y Arequipa destruye el margen.</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Cocachacra · Deán Valdivia · Punta de Bombón</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 02 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 3: LA SOLUCIÓN (ADOPCIÓN DE SURCOS)
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="La Solución">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">02 · Patrocinio Precosecha por Surcos</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip emerald">Piso de activación: 20 Surcos</span>
-                        </div>
-                    </header>
-
-                    <div class="s3-grid">
-                        <div class="s3-left">
-                            <div style="display: flex; flex-direction: column; gap: 14px;">
-                                <div class="eyebrow reveal d-2">Adopción directa en 2 toques</div>
-                                <h2 class="slide-title reveal d-3">
-                                    Divide la parcela en Surcos adoptables antes de la semilla.
-                                </h2>
-                                <p class="slide-lead reveal d-3">
-                                    Cada <strong>Padrino</strong> elige cultivo, ubica su posición georreferenciada y congela su precio de cosecha desde el día cero.
-                                </p>
-                            </div>
-
-                            <div class="crop-cards reveal d-4">
-                                <div class="crop-card">
-                                    <div>
-                                        <span class="crop-badge" style="background: var(--ochre-soft); color: var(--ochre);">B2B Restaurantes</span>
-                                        <div class="crop-name" style="margin-top: 16px;">Ajo Napurí</div>
-                                    </div>
-                                    <div class="crop-price">S/ 55</div>
-                                    <div class="crop-specs">
-                                        <strong>5 m² · 5 kg</strong> garantizados<br>
-                                        Precio fijo S/ 11.00/kg<br>
-                                        <span style="color: var(--emerald); font-weight: 700;">80 Surcos en cuadrante</span>
-                                    </div>
-                                </div>
-
-                                <div class="crop-card">
-                                    <div>
-                                        <span class="crop-badge" style="background: var(--teal-soft); color: var(--teal);">B2C Hogares</span>
-                                        <div class="crop-name" style="margin-top: 16px;">Arroz IR43</div>
-                                    </div>
-                                    <div class="crop-price">S/ 49</div>
-                                    <div class="crop-specs">
-                                        <strong>10 m² · 5 kg</strong> en pozas<br>
-                                        Riego directo Río Tambo<br>
-                                        <span style="color: var(--teal); font-weight: 700;">50 Surcos en cuadrante</span>
-                                    </div>
-                                </div>
-
-                                <div class="crop-card">
-                                    <div>
-                                        <span class="crop-badge" style="background: var(--terracotta-soft); color: var(--terracotta);">B2C Despensa</span>
-                                        <div class="crop-name" style="margin-top: 16px;">Canasta Mixta</div>
-                                    </div>
-                                    <div class="crop-price">S/ 49</div>
-                                    <div class="crop-specs">
-                                        <strong>4 m² · 9 kg</strong> surtidos<br>
-                                        Papa Única, ajo y arroz<br>
-                                        <span style="color: var(--terracotta); font-weight: 700;">40 Surcos en cuadrante</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="floor-banner reveal d-5">
                                 <div>
-                                    <strong>Arranque flexible desde 20 Surcos</strong><br>
-                                    <span>No exige llenar el 100 % de la chacra ni exclusividad para liberar capital de siembra.</span>
-                                </div>
-                                <span class="badge-chip emerald" style="background: rgba(82, 183, 136, 0.16); color: #52b788; border-color: rgba(82, 183, 136, 0.36);">Ruta: /unirse</span>
-                            </div>
-                        </div>
-
-                        <div class="s3-phone-wrap reveal d-4">
-                            <div class="phone-bezel">
-                                <img src="docs/deliverables/evidencias/05-movil-padrino-unirse.png" alt="Flujo móvil para Padrinos en /unirse">
-                                <div class="phone-caption">/unirse · Selector Sector-Zoom móvil</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Ajo B2B S/ 55 · Arroz y Canasta S/ 49 · Sin deuda</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 03 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 4: CUSTODIA & FONDO DE RESPALDO 15%
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="Custodia y Fondo de Respaldo">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">03 · Gobernanza y Mitigación de Riesgo</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip emerald">Custodia 40 / 30 / 30</span>
-                            <span class="badge-chip ochre">Fondo de Respaldo 15 %</span>
-                        </div>
-                    </header>
-
-                    <div class="s4-grid">
-                        <div class="s4-left">
-                            <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <div class="eyebrow reveal d-2">Cero desvío de efectivo · Kilos protegidos</div>
-                                <h2 class="slide-title reveal d-3">
-                                    Custodia por Hitos y respaldo real en tierra.
-                                </h2>
-                            </div>
-
-                            <div class="hitos-stack reveal d-4">
-                                <div class="hito-item">
-                                    <div class="hito-pct">40 %</div>
-                                    <div>
-                                        <div class="hito-title">Hito 1 · Siembra (Vale de Insumos)</div>
-                                        <div class="hito-desc"><strong>60 %</strong> en crédito directo en agroveterinaria local + <strong>40 %</strong> jornales.</div>
-                                    </div>
-                                </div>
-                                <div class="hito-item">
-                                    <div class="hito-pct" style="color: var(--teal);">30 %</div>
-                                    <div>
-                                        <div class="hito-title">Hito 2 · Brotación verificada GPS</div>
-                                        <div class="hito-desc">Foto georreferenciada (-17.0884, -71.7731) en 1 toque móvil al día 65.</div>
-                                    </div>
-                                </div>
-                                <div class="hito-item">
-                                    <div class="hito-pct" style="color: var(--ochre);">30 %</div>
-                                    <div>
-                                        <div class="hito-title">Hito 3 · Cosecha y Recojo</div>
-                                        <div class="hito-desc">Liberación final cuando el camión consolidado entrega en destino.</div>
-                                    </div>
+                                    <div class="s6-tile-title">Mapa 3D solo</div>
+                                    <div class="s6-tile-sub">En cada celular</div>
                                 </div>
                             </div>
 
-                            <div class="reserve-highlight reveal d-5">
-                                <div class="reserve-num">15 %</div>
+                            <!-- Capability 4 -->
+                            <div class="s6-tile accent-navy">
+                                <div class="s6-icon-box" aria-hidden="true">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                </div>
                                 <div>
-                                    <strong style="font-family: var(--font-display); font-size: 24px; display: block; margin-bottom: 4px;">
-                                        Fondo de Respaldo (30 de 200 Surcos)
-                                    </strong>
-                                    <span style="font-size: 18px; color: var(--parchment-200); line-height: 1.38;">
-                                        Reserva física junto a la acequia madre que compensa mermas climáticas sin reducir los kilos mínimos de ningún Padrino.
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="s4-right">
-                            <div class="s4-visuals reveal d-4">
-                                <div class="device-frame">
-                                    <div class="device-screen">
-                                        <img src="docs/deliverables/evidencias/03-custodia-estres-fondo-15.png" alt="Simulación de Estrés Hídrico y compensación automática del Fondo 15%">
-                                    </div>
-                                    <div class="device-caption">
-                                        <span class="live-tag">● Compensación automática 3D</span>
-                                        <span>Vale QR + Estrés Hídrico</span>
-                                    </div>
-                                </div>
-
-                                <div class="s4-phone-mini">
-                                    <img src="docs/deliverables/evidencias/06-movil-productor-control.png" alt="Cabina móvil del Productor en 1 toque">
-                                    <div class="phone-caption">/productor · 1 toque</div>
-                                </div>
-                            </div>
-
-                            <div class="s4-proof-bar reveal d-5">
-                                <div class="proof-cell">
-                                    <strong style="color: var(--emerald);">VALE-TAMBO</strong>
-                                    <span>Canje directo de semilla y abono</span>
-                                </div>
-                                <div class="proof-cell">
-                                    <strong style="color: var(--teal);">1 toque móvil</strong>
-                                    <span>Sin trámites ni planillas complejas</span>
-                                </div>
-                                <div class="proof-cell">
-                                    <strong style="color: var(--ochre);">0 kg perdidos</strong>
-                                    <span>Cobertura automática por Estrés Hídrico</span>
+                                    <div class="s6-tile-title">Libera pagos</div>
+                                    <div class="s6-tile-sub">Cero formularios</div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Agroveterinaria local · Verificación GPS · Reserva en campo</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 04 / 09</span>
-                    </footer>
                 </div>
+
+                <footer class="template-footer">
+                    <span>INNOVATHON | MOLLENDO 2026</span>
+                    <span>6 / 6 - FUTURO CON DRONES</span>
+                </footer>
             </section>
 
             <!-- ==========================================
-                 SLIDE 5: LOGÍSTICA & SELLO DE ORIGEN
+                 SLIDE 7: GRACIAS (3:00) — OFFICIAL CLOSING
                  ========================================== -->
-            <section class="slide slide-surface" aria-label="Logística y Sello de Origen">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">04 · Última Milla y Trazabilidad en Mesa</span>
+            <section class="slide slide-closing" aria-label="Gracias y Contacto">
+                <div class="s7-shell">
+                    <div class="s7-top reveal d-1">
+                        <div class="s7-time-pill">3:00</div>
+                        <img class="s7-logo" src="docs/deliverables/pitch-assets/innovathon-logo.png" alt="Innovathon Mollendo 2026">
+                    </div>
+
+                    <div class="s7-center">
+                        <div class="s7-thanks-row reveal d-2">
+                            <h2 class="s7-thanks">Gracias</h2>
+                            <span class="s7-surko-tag">SURKO · Valle de Tambo → Tu Mesa</span>
                         </div>
-                        <div class="event-badges">
-                            <span class="badge-chip terracotta">Puntos de Recojo + Sello de Origen</span>
-                        </div>
-                    </header>
+                        <p class="s7-mantra reveal d-3">
+                            El agricultor siembra <strong>sin deuda</strong>, la ciudad compra <strong>justo</strong> y todo el Valle de Tambo crece <strong>conectado</strong>.
+                        </p>
+                    </div>
 
-                    <div class="s5-grid">
-                        <div class="s5-left">
-                            <div style="display: flex; flex-direction: column; gap: 12px;">
-                                <div class="eyebrow terracotta reveal d-2">Restaurantes como ancla B2B y nodo logístico</div>
-                                <h2 class="slide-title reveal d-3">
-                                    Flete a ~S/ 0.30/kg y vitrina QR en cada mesa.
-                                </h2>
+                    <div class="s7-white-card reveal d-4">
+                        <div class="s7-info-list">
+                            <div class="s7-info-row">
+                                <strong>Equipo:</strong>Equipo Surko (UNSA) · Niurka Paz, Rodrigo Layme, Mariel Jara, Christian Mestas, Alvaro Quispe
                             </div>
-
-                            <div class="freight-compare reveal d-4">
-                                <div class="freight-card bad">
-                                    <span class="price-tag" style="color: var(--ink-muted);">Envío suelto tradicional</span>
-                                    <div class="freight-num" style="color: var(--terracotta);">S/ 8.00</div>
-                                    <p style="font-size: 20px; color: var(--ink-secondary); line-height: 1.4;">
-                                        Courier puerta a puerta por paquete pequeño desde el valle hacia Arequipa.
-                                    </p>
-                                </div>
-                                <div class="freight-card good">
-                                    <span class="price-tag" style="color: #52b788;">Camión consolidado Surko</span>
-                                    <div class="freight-num" style="color: #52b788;">~S/ 0.30<span style="font-size: 28px;">/kg</span></div>
-                                    <p style="font-size: 20px; color: var(--parchment-200); line-height: 1.4;">
-                                        <strong>~96 % menos costo</strong> entregando en bloques a restaurantes aliados.
-                                    </p>
-                                </div>
+                            <div class="s7-info-row">
+                                <strong>Contacto:</strong>Christian Mestas · cmestasz@unsa.edu.pe · +51 955 714 157
                             </div>
-
-                            <div class="recojo-flow reveal d-5">
-                                <div class="flow-step">
-                                    <div class="flow-num">01 · ANCLA B2B</div>
-                                    <div class="flow-title">Cevicherías y cocinas</div>
-                                    <div class="flow-copy">Compran bloques de ajo a S/ 11/kg fijo y cubren el flete troncal del camión.</div>
-                                </div>
-                                <div class="flow-step">
-                                    <div class="flow-num">02 · PUNTO DE RECOJO</div>
-                                    <div class="flow-title">Familias vecinas</div>
-                                    <div class="flow-copy">Recogen su arroz o canasta gratis en el restaurante y atraen nuevos comensales.</div>
-                                </div>
-                                <div class="flow-step">
-                                    <div class="flow-num">03 · SELLO DE ORIGEN</div>
-                                    <div class="flow-title">QR en mesa (/sello)</div>
-                                    <div class="flow-copy">Cada comensal ve al Productor real y adopta su propio Surco en 2 toques.</div>
-                                </div>
+                            <div class="s7-info-row">
+                                <strong>App en vivo:</strong><span class="url-hl">https://surko.mistercricro8.top/</span>
                             </div>
                         </div>
 
-                        <div class="s3-phone-wrap reveal d-4">
-                            <div class="phone-bezel">
-                                <img src="docs/deliverables/evidencias/07-sello-de-origen-qr.png" alt="Tarjeta Sello de Origen QR en mesa de restaurante">
-                                <div class="phone-caption">/sello/S-002 · Sello de Origen QR</div>
+                        <div class="s7-qr-box">
+                            <div class="s7-qr-frame">
+                                <img src="docs/deliverables/pitch-assets/surko-qr.svg" alt="Código QR hacia el prototipo en vivo Surko">
+                            </div>
+                            <div class="s7-qr-meta">
+                                <div class="s7-qr-title">Prueba en vivo</div>
+                                <span class="s7-qr-pin">PIN Escenario: 2026</span>
+                                <div class="s7-qr-url">surko.mistercricro8.top</div>
                             </div>
                         </div>
                     </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Mollendo (Malecón Ratty) · Arequipa (Yanahuara / Cayma)</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 05 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 6: ECONOMÍA & ESCALA
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="Economía y Escala">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">05 · Economía Unitaria y Proyección</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip ochre">Metas estimadas · Ficha Técnica</span>
-                        </div>
-                    </header>
-
-                    <div class="s6-grid">
-                        <div class="s6-left">
-                            <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <div class="eyebrow reveal d-2">Modelo transparente 70 / 12 / 18</div>
-                                <h2 class="slide-title reveal d-3">
-                                    Más ingreso en chacra y operación autosostenible.
-                                </h2>
-                            </div>
-
-                            <div class="split-bar-card reveal d-4">
-                                <div class="split-bar" aria-label="Distribución 70% Productor, 12% Logística, 18% Surko">
-                                    <div class="seg-70"></div>
-                                    <div class="seg-12"></div>
-                                    <div class="seg-18"></div>
-                                </div>
-                                <div class="split-legend">
-                                    <div class="split-item">
-                                        <strong style="color: var(--emerald);">70 %</strong>
-                                        <span>Directo al Productor (+73–83 % neto)</span>
-                                    </div>
-                                    <div class="split-item">
-                                        <strong style="color: var(--teal);">12 %</strong>
-                                        <span>Flete consolidado y empaque</span>
-                                    </div>
-                                    <div class="split-item">
-                                        <strong style="color: var(--ochre);">18 %</strong>
-                                        <span>Operación y plataforma Surko</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="projections-grid reveal d-5">
-                                <div class="proj-card pilot">
-                                    <div class="proj-tag" style="color: var(--emerald);">Meta Piloto #1 · 0.5 ha (Mar–Jun 2027)</div>
-                                    <div class="proj-gmv" style="color: var(--ink-primary);">S/ 41,900 <span style="font-size: 20px;">GMV</span></div>
-                                    <div class="proj-detail" style="color: var(--ink-secondary);">
-                                        <strong>800 Surcos</strong> · 5,000 kg · 2 Productores<br>
-                                        Comisión 18 %: <strong>S/ 7,542</strong> vs. S/ 4,800 costo (<strong style="color: var(--emerald);">+S/ 2,742</strong>)
-                                    </div>
-                                </div>
-
-                                <div class="proj-card year1">
-                                    <div class="proj-tag" style="color: #52b788;">Meta Año 1 · 5 ha Valle de Tambo</div>
-                                    <div class="proj-gmv" style="color: #f59e0b;">S/ 419,000 <span style="font-size: 20px;">GMV</span></div>
-                                    <div class="proj-detail" style="color: var(--parchment-200);">
-                                        <strong>8,000 Surcos</strong> · 50,000 kg<br>
-                                        Comisión 18 %: <strong>S/ 75,420</strong> vs. S/ 18,500 expansión
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="s6-right">
-                            <div class="device-frame reveal d-4" style="flex: 1; min-height: 0;">
-                                <div class="device-screen">
-                                    <img src="docs/deliverables/evidencias/02-valle-panorama-economia.png" alt="Comparativa económica en vivo dentro del prototipo Surko">
-                                </div>
-                                <div class="device-caption">
-                                    <span class="live-tag">● Calculadora comparativa · Productor vs. Acopiador</span>
-                                    <span>Fase 2: Surcos ESG (TISUR / TASA)</span>
-                                </div>
-                            </div>
-
-                            <div class="s6-benchmark-bar reveal d-5">
-                                <div class="proof-cell">
-                                    <strong style="color: var(--emerald);">S/ 7.70 / kg ajo</strong>
-                                    <span>Neto al Productor (+79.9 % en Piloto #1)</span>
-                                </div>
-                                <div class="proof-cell">
-                                    <strong style="color: var(--ochre);">S/ 11.00 / kg fijo</strong>
-                                    <span>Bloqueado B2B para restaurantes</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">*Metas estimadas · Ficha Técnica y DRA Arequipa</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 06 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 7: GEMELO 3D + VOZ IA + WEBMCP
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="Tecnología en Vivo">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">06 · Arquitectura en Tiempo Real e IA</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip teal">Three.js · Cloudflare DO · W3C WebMCP</span>
-                        </div>
-                    </header>
-
-                    <div class="s7-grid">
-                        <div class="s7-left">
-                            <div style="display: flex; flex-direction: column; gap: 10px;">
-                                <div class="eyebrow teal reveal d-2">Prototipo funcional desplegado</div>
-                                <h2 class="slide-title reveal d-3">
-                                    Del surco físico al proyector en tiempo real.
-                                </h2>
-                            </div>
-
-                            <div class="tech-pillars reveal d-4">
-                                <div class="tech-row">
-                                    <div>
-                                        <strong>Gemelo Digital 3D (200 Surcos)</strong>
-                                        <p>Escena instanciada a 60 FPS con Río Tambo, bocatoma, 3 cultivos y camión de cosecha.</p>
-                                    </div>
-                                    <span class="tech-pill">Three.js</span>
-                                </div>
-                                <div class="tech-row">
-                                    <div>
-                                        <strong>Multijugador en Auditorio</strong>
-                                        <p>Adopción desde móviles y liberación de Hitos sincronizadas al instante sin recargar.</p>
-                                    </div>
-                                    <span class="tech-pill">Durable Objects</span>
-                                </div>
-                                <div class="tech-row">
-                                    <div>
-                                        <strong>Voz IA en Español + W3C WebMCP</strong>
-                                        <p>Comandos de voz (Whisper v3 Turbo + Llama 3.3 70B) hacia 6 herramientas declarativas.</p>
-                                    </div>
-                                    <span class="tech-pill">Workers AI</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="s7-right">
-                            <div class="device-frame reveal d-4" style="flex: 1; min-height: 0;">
-                                <div class="device-screen">
-                                    <img src="docs/deliverables/evidencias/04-cosecha-camion-webmcp.png" alt="Inspector W3C WebMCP y camión de cosecha en el día 115">
-                                </div>
-                                <div class="device-caption">
-                                    <span class="live-tag">● Día 115 · Cosecha + Inspector W3C WebMCP</span>
-                                    <span>6 contratos registrados</span>
-                                </div>
-                            </div>
-
-                            <div class="webmcp-strip reveal d-5">
-                                <span>Contratos WebMCP:</span>
-                                <div class="webmcp-tools">
-                                    <span>adoptar_surco</span>
-                                    <span>registrar_hito</span>
-                                    <span>simular_estres_hidrico</span>
-                                    <span>mover_linea_tiempo</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Modo En Vivo (PIN) + Explorar Local autónomo</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 07 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 8: EQUIPO & ALIANZAS
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="Equipo y Alianzas">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">07 · Equipo Multidisciplinario y Territorio</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip">UNSA · Innovathon Mollendo 2026</span>
-                        </div>
-                    </header>
-
-                    <div class="s8-body">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
-                            <div>
-                                <div class="eyebrow reveal d-2" style="margin-bottom: 10px;">Talento regional para ejecutar el Piloto #1</div>
-                                <h2 class="slide-title reveal d-3">Equipo Surko · UNSA</h2>
-                            </div>
-                            <span class="badge-chip emerald reveal d-3" style="font-size: 16px; padding: 12px 22px;">Administración + Ingeniería + Diseño UX</span>
-                        </div>
-
-                        <div class="team-grid reveal d-4">
-                            <div class="member-card">
-                                <div style="display: flex; flex-direction: column; gap: 20px;">
-                                    <div class="member-initials">NP</div>
-                                    <div>
-                                        <div class="member-name">Niurka Esther Paz Arenas</div>
-                                        <p class="member-role" style="margin-top: 12px;">Modelo de negocio, finanzas unitarias y alianzas comerciales en Islay y Arequipa.</p>
-                                    </div>
-                                </div>
-                                <div class="member-area">Administración · npaza@unsa.edu.pe</div>
-                            </div>
-                            <div class="member-card">
-                                <div style="display: flex; flex-direction: column; gap: 20px;">
-                                    <div class="member-initials">RL</div>
-                                    <div>
-                                        <div class="member-name">Rodrigo Fabricio Layme Salas</div>
-                                        <p class="member-role" style="margin-top: 12px;">Arquitectura Cloudflare Workers, Durable Objects y sincronización en tiempo real.</p>
-                                    </div>
-                                </div>
-                                <div class="member-area">Cloud &amp; Edge · rlaymes@unsa.edu.pe</div>
-                            </div>
-                            <div class="member-card">
-                                <div style="display: flex; flex-direction: column; gap: 20px;">
-                                    <div class="member-initials">MJ</div>
-                                    <div>
-                                        <div class="member-name">Mariel Alisson Jara Mamani</div>
-                                        <p class="member-role" style="margin-top: 12px;">Diseño UX/UI móvil, tarjetas Sello de Origen y experiencia sin fricción.</p>
-                                    </div>
-                                </div>
-                                <div class="member-area">Diseño UX/UI · mjarama@unsa.edu.pe</div>
-                            </div>
-                            <div class="member-card">
-                                <div style="display: flex; flex-direction: column; gap: 20px;">
-                                    <div class="member-initials">CM</div>
-                                    <div>
-                                        <div class="member-name">Christian Raul Mestas Zegarra</div>
-                                        <p class="member-role" style="margin-top: 12px;">Gemelo digital 3D del Valle de Tambo en Three.js e interacción espacial.</p>
-                                    </div>
-                                </div>
-                                <div class="member-area">Gráficos 3D · cmestasz@unsa.edu.pe</div>
-                            </div>
-                            <div class="member-card">
-                                <div style="display: flex; flex-direction: column; gap: 20px;">
-                                    <div class="member-initials">AQ</div>
-                                    <div>
-                                        <div class="member-name">Alvaro Raul Quispe Condori</div>
-                                        <p class="member-role" style="margin-top: 12px;">Integración de Voz IA en español y estándar declarativo W3C WebMCP.</p>
-                                    </div>
-                                </div>
-                                <div class="member-area">IA &amp; WebMCP · aquispecondo@unsa.edu.pe</div>
-                            </div>
-                        </div>
-
-                        <div class="allies-strip reveal d-5">
-                            <div style="font-family: var(--font-display); font-size: 30px; font-weight: 800; line-height: 1.15;">
-                                Ecosistema de arranque
-                            </div>
-                            <div class="ally-item">
-                                <strong>En el Valle de Tambo</strong>
-                                <span>Junta de Usuarios y agroveterinarias (Vales de Insumos)</span>
-                            </div>
-                            <div class="ally-item">
-                                <strong>En Mollendo y Arequipa</strong>
-                                <span>Restaurantes ancla, Puntos de Recojo y Cámara de Comercio</span>
-                            </div>
-                            <div class="ally-item">
-                                <strong>Escalamiento Fase 2</strong>
-                                <span>Surcos Corporativos ESG (TISUR, TASA, Islay)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">Guion de validación listo para arranque del Piloto #1</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 08 / 09</span>
-                    </footer>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 SLIDE 9: CIERRE & DEMO EN VIVO
-                 ========================================== -->
-            <section class="slide slide-surface" aria-label="Cierre y Demo en Vivo">
-                <div class="furrow-grid"></div>
-                <div class="slide-shell">
-                    <header class="hud-topbar reveal d-1">
-                        <div class="brand-pill">
-                            <span class="brand-dot"></span>
-                            <span class="brand-name">SURKO</span>
-                            <span class="brand-geo">08 · Demo en Vivo · Valle de Tambo → Tu Mesa</span>
-                        </div>
-                        <div class="event-badges">
-                            <span class="badge-chip emerald">Prototipo en línea ahora</span>
-                        </div>
-                    </header>
-
-                    <div class="s9-shell-body">
-                        <div class="s9-main">
-                            <div style="display: flex; flex-direction: column; gap: 26px;">
-                                <div class="eyebrow reveal d-2">Del papel a la chacra</div>
-                                <h2 class="s9-headline reveal d-3">
-                                    Adopta un <span>Surco</span>.<br>
-                                    Cambia una <span>Campaña</span>.
-                                </h2>
-                                <p class="slide-lead reveal d-4" style="font-size: 28px;">
-                                    El capital llega <strong>antes de sembrar</strong>, el <strong>Productor</strong> gana hasta <strong>90 % más</strong> y cada mesa conoce el origen exacto de lo que come.
-                                </p>
-                                <div style="display: flex; gap: 16px; flex-wrap: wrap;" class="reveal d-5">
-                                    <span class="badge-chip basalt" style="font-size: 20px; padding: 16px 26px;">https://surko.mistercricro8.top/</span>
-                                    <span class="badge-chip emerald" style="font-size: 20px; padding: 16px 26px;">PIN Escenario: 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="s9-routes reveal d-4" style="justify-content: center; gap: 10px;">
-                                <div class="eyebrow" style="color: #52b788; margin-bottom: 10px;">Rutas listas para probar ahora</div>
-                                <div class="route-row">
-                                    <div>
-                                        <div class="route-path">/</div>
-                                        <div style="font-size: 15px; color: rgba(223,212,189,0.68); margin-top: 4px;">Proyector auditorio + Explorar Local</div>
-                                    </div>
-                                    <span class="route-desc">Gemelo 3D, Voz IA y WebMCP</span>
-                                </div>
-                                <div class="route-row">
-                                    <div>
-                                        <div class="route-path">/unirse</div>
-                                        <div style="font-size: 15px; color: rgba(223,212,189,0.68); margin-top: 4px;">Escaneo QR en sala</div>
-                                    </div>
-                                    <span class="route-desc">Adopción móvil para Padrinos</span>
-                                </div>
-                                <div class="route-row">
-                                    <div>
-                                        <div class="route-path">/productor</div>
-                                        <div style="font-size: 15px; color: rgba(223,212,189,0.68); margin-top: 4px;">Cabina PIN 2026</div>
-                                    </div>
-                                    <span class="route-desc">Hitos y Estrés Hídrico en 1 toque</span>
-                                </div>
-                                <div class="route-row">
-                                    <div>
-                                        <div class="route-path">/sello/S-002</div>
-                                        <div style="font-size: 15px; color: rgba(223,212,189,0.68); margin-top: 4px;">QR de mesa en restaurante</div>
-                                    </div>
-                                    <span class="route-desc">Sello de Origen trazable</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="s9-summary-strip reveal d-5">
-                            <div class="s9-pillar">
-                                <strong>70 % Directo al Productor</strong>
-                                <span>Financiamiento precosecha sin deuda usurera ni hipoteca.</span>
-                            </div>
-                            <div class="s9-pillar">
-                                <strong>Custodia 40/30/30 + 15 %</strong>
-                                <span>Vales de Insumos en campo y Fondo de Respaldo activo.</span>
-                            </div>
-                            <div class="s9-pillar">
-                                <strong>Flete ~S/ 0.30/kg</strong>
-                                <span>Restaurantes como ancla B2B, Puntos de Recojo y vitrina QR.</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <footer class="hud-footer reveal d-5">
-                        <span class="footer-left">SURKO · Innovathon Mollendo 2026 · Eje 2 · Reto 4</span>
-                        <span class="footer-right">Equipo Surko · UNSA &nbsp;|&nbsp; 09 / 09</span>
-                    </footer>
                 </div>
             </section>
 
@@ -2380,7 +1981,7 @@
     <nav class="deck-controls" aria-label="Controles de presentación">
         <button class="nav-btn" id="prevBtn" type="button" aria-label="Diapositiva anterior">&#8592;</button>
         <div class="nav-dots" id="navDots"></div>
-        <span class="slide-counter" id="slideCounter">01 / 09</span>
+        <span class="slide-counter" id="slideCounter">01 / 07</span>
         <button class="nav-btn" id="nextBtn" type="button" aria-label="Siguiente diapositiva">&#8594;</button>
     </nav>
 
@@ -2490,6 +2091,10 @@
                 this.showSlide(this.currentSlide - 1);
             }
 
+            goToSlide(index) {
+                this.showSlide(index);
+            }
+
             showSlide(index) {
                 this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
                 this.slides.forEach((slide, i) => {
@@ -2513,12 +2118,14 @@
         class InlineSlideEditor {
             constructor() {
                 this.isActive = false;
-                this.storageKey = 'surko-pitch-edits-v1';
+                this.storageKey = 'surko-pitch-innovathon-v3';
                 this.editToggle = document.getElementById('editToggle');
                 this.editBanner = document.getElementById('editBanner');
                 this.hotzone = document.querySelector('.edit-hotzone');
                 this.editableNodes = Array.from(
-                    document.querySelectorAll('h1, h2, p, .eyebrow, .hito-title, .hito-desc, .blocker-title, .blocker-desc, .crop-name, .crop-price, .crop-specs, .flow-title, .flow-copy, .member-name, .member-role, .route-desc, .s1-kpi-num, .s1-kpi-desc, .big-figure, .freight-num, .proj-gmv, .proj-detail, .s9-pillar strong, .s9-pillar span')
+                    document.querySelectorAll(
+                        'h1, h2, p, .s1-meta-row, .s2-stat-num, .s2-stat-label, .s2-stat-src, .price-figure, .price-sub, .gap-bridge span, .s3-big-num, .s3-label, .s3-sub, .s4-url-pill, .split-pct, .split-name, .alliance-big, .alliance-caption, .s6-zero-num, .s6-zero-label, .s6-cadence-badge, .s6-tile-title, .s6-tile-sub, .s7-info-row'
+                    )
                 );
 
                 this.editableNodes.forEach((node, idx) => {
@@ -2628,7 +2235,7 @@
             }
         }
 
-        const presentation = new SlidePresentation();
+        window.presentation = new SlidePresentation();
         const editor = new InlineSlideEditor();
     </script>
 </body>
