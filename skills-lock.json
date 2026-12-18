@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "brainstorming": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "codebase-design": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
+      "skillPath": "skills/engineering/codebase-design/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "computedHash": "5b1f74c933f91161808a82179bbd2b93b2d352c7275ca04e74bd4d691651a6ab",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-basalt-950: #151913;
+  --color-basalt-900: #1d231a;
+  --color-basalt-800: #283024;
+  --color-parchment-50: #f8f4ea;
+  --color-parchment-100: #efe8d8;
+  --color-parchment-200: #dfd4bd;
+  --color-valley-400: #52b788;
+  --color-valley-500: #3fa374;
+  --color-valley-600: #2d6a4f;
+  --color-valley-700: #1b4332;
+  --color-ochre-400: #f59e0b;
+  --color-ochre-500: #d97706;
+  --color-ochre-600: #c85a28;
+  --color-rio-400: #22d3ee;
+  --color-rio-500: #0891b2;
+  --color-rio-600: #0e7490;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    caret-color: var(--color-valley-400);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-valley-400);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes webmcp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.72);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(82, 183, 136, 0);
+  }
+}
+
+.webmcp-autofill-active {
+  animation: webmcp-pulse 0.7s ease-in-out infinite;
+}
+
+.surko-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 244, 234, 0.24) transparent;
+}
+
+.surko-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.surko-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.surko-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(248, 244, 234, 0.24);
+  border-radius: 9999px;
+}
+
+.surko-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(248, 244, 234, 0.16);
+  border-radius: 9999px;
+  height: 6px;
+}
+
+.surko-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #52b788;
+  border: 2px solid #f8f4ea;
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+
+.surko-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.surko-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #52b788;
+  border: 2px solid #f8f4ea;
+  cursor: pointer;
+}
